@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Web Studio | Website Design for Small Businesses</title>
+    <meta
+      name="description"
+      content="Local Web Studio creates simple, modern, affordable websites for small local businesses."
+    />
+
+    <!--
+      FONT IMPORT
+      This imports a clean, modern Google Font.
+      If you want to change the font later, replace the link and font-family values in the CSS.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /*
+        =========================
+        GLOBAL STYLES / VARIABLES
+        =========================
+        These are the main colors and spacing values used across the site.
+        You can quickly change the whole look of the website by editing these.
+      */
+      :root {
+        --background: #ffffff;
+        --surface: #f7f9fc;
+        --text: #172033;
+        --muted: #5d6981;
+        --primary: #1f6fff;
+        --primary-dark: #1559d6;
+        --border: #dbe3f0;
+        --shadow: 0 18px 45px rgba(23, 32, 51, 0.08);
+        --radius: 18px;
+        --max-width: 1120px;
+      }
+
+      /*
+        Basic reset so spacing is more predictable in all browsers.
+      */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Manrope", sans-serif;
+        background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /*
+        Reusable layout helper for centered content.
+      */
+      .container {
+        width: min(92%, var(--max-width));
+        margin: 0 auto;
+      }
+
+      /*
+        Reusable section spacing.
+      */
+      .section {
+        padding: 90px 0;
+      }
+
+      /*
+        Shared heading styles for each section.
+      */
+      .section-heading {
+        max-width: 640px;
+        margin-bottom: 42px;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: #eef4ff;
+        color: var(--primary);
+        font-size: 0.85rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.1;
+      }
+
+      h1 {
+        font-size: clamp(2.6rem, 5vw, 4.7rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 16px;
+      }
+
+      h3 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+      }
+
+      p {
+        color: var(--muted);
+        font-size: 1.02rem;
+      }
+
+      /*
+        =========================
+        NAVIGATION BAR
+        =========================
+        A simple responsive navigation bar with a logo, links, and mobile menu button.
+      */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(219, 227, 240, 0.8);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 76px;
+        gap: 20px;
+      }
+
+      .logo {
+        font-size: 1.1rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .logo span {
+        color: var(--primary);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+      }
+
+      .nav-links a {
+        font-weight: 600;
+        color: var(--muted);
+        transition: color 0.25s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      .menu-button {
+        display: none;
+        border: 0;
+        background: var(--surface);
+        color: var(--text);
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      /*
+        Shared button styling.
+      */
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 22px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        background: var(--primary);
+        color: #ffffff;
+        font-weight: 700;
+        transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        box-shadow: 0 10px 22px rgba(31, 111, 255, 0.22);
+      }
+
+      .button:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 16px 26px rgba(31, 111, 255, 0.25);
+      }
+
+      .button-secondary {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--border);
+        box-shadow: none;
+      }
+
+      .button-secondary:hover {
+        background: #f2f6fd;
+      }
+
+      /*
+        =========================
+        HERO / HOME SECTION
+        =========================
+        The first section visitors see.
+      */
+      .hero {
+        padding: 88px 0 70px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .hero-copy p {
+        max-width: 620px;
+        margin: 22px 0 30px;
+        font-size: 1.08rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .hero-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card-top {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 26px;
+      }
+
+      .hero-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #cdd9eb;
+      }
+
+      .hero-dot:first-child {
+        background: #ff8a65;
+      }
+
+      .hero-dot:nth-child(2) {
+        background: #ffd54f;
+      }
+
+      .hero-dot:nth-child(3) {
+        background: #66bb6a;
+      }
+
+      .hero-preview {
+        display: grid;
+        gap: 18px;
+      }
+
+      .preview-panel {
+        background: linear-gradient(135deg, #eef5ff 0%, #f8fbff 100%);
+        border: 1px solid #deebff;
+        border-radius: 20px;
+        padding: 22px;
+      }
+
+      .preview-panel strong {
+        display: block;
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+      }
+
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .stat-box {
+        padding: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+      }
+
+      .stat-box strong {
+        display: block;
+        font-size: 1.7rem;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+
+      /*
+        =========================
+        ABOUT SECTION
+        =========================
+        Introduces the business owner in a friendly, professional way.
+      */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .check-list {
+        list-style: none;
+        display: grid;
+        gap: 14px;
+        margin-top: 20px;
+      }
+
+      .check-list li {
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: var(--surface);
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /*
+        =========================
+        SERVICES SECTION
+        =========================
+        Shows what the business offers.
+      */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .service-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 28px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        box-shadow: var(--shadow);
+      }
+
+      .service-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(23, 32, 51, 0.1);
+      }
+
+      .service-icon {
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        margin-bottom: 18px;
+        background: #eef4ff;
+        color: var(--primary);
+        font-weight: 800;
+      }
+
+      /*
+        =========================
+        PORTFOLIO SECTION
+        =========================
+        Includes 3 sample project cards with placeholder images.
+      */
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .portfolio-card {
+        overflow: hidden;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .portfolio-image {
+        aspect-ratio: 16 / 10;
+        display: grid;
+        place-items: center;
+        font-size: 1rem;
+        font-weight: 800;
+        color: #ffffff;
+      }
+
+      .image-one {
+        background: linear-gradient(135deg, #2f80ed, #56ccf2);
+      }
+
+      .image-two {
+        background: linear-gradient(135deg, #11998e, #38ef7d);
+      }
+
+      .image-three {
+        background: linear-gradient(135deg, #f2994a, #f2c94c);
+      }
+
+      .portfolio-content {
+        padding: 24px;
+      }
+
+      /*
+        =========================
+        CONTACT SECTION
+        =========================
+        Includes a simple front-end only form.
+      */
+      .contact-wrap {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 26px;
+        align-items: start;
+      }
+
+      .contact-card,
+      .contact-form {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 30px;
+        box-shadow: var(--shadow);
+      }
+
+      .contact-details {
+        display: grid;
+        gap: 18px;
+        margin-top: 24px;
+      }
+
+      .contact-item {
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--surface);
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        font: inherit;
+        color: var(--text);
+        background: #ffffff;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(31, 111, 255, 0.1);
+      }
+
+      textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+
+      .form-note {
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .success-message {
+        display: none;
+        margin-top: 18px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: #edf9f0;
+        color: #1f6b3b;
+        font-weight: 700;
+      }
+
+      .success-message.show {
+        display: block;
+      }
+
+      /*
+        =========================
+        FOOTER
+        =========================
+        Simple footer at the bottom of the page.
+      */
+      .site-footer {
+        padding: 28px 0 42px;
+        border-top: 1px solid rgba(219, 227, 240, 0.8);
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      /*
+        =========================
+        RESPONSIVE STYLES
+        =========================
+        These rules make the site work well on tablets and phones.
+      */
+      @media (max-width: 920px) {
+        .hero-grid,
+        .about-grid,
+        .services-grid,
+        .portfolio-grid,
+        .contact-wrap {
+          grid-template-columns: 1fr;
+        }
+
+        .services-grid,
+        .portfolio-grid {
+          gap: 18px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .nav {
+          flex-wrap: wrap;
+          padding: 14px 0;
+        }
+
+        .menu-button {
+          display: inline-flex;
+        }
+
+        .nav-links {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 14px;
+          padding: 8px 0 10px;
+        }
+
+        .nav-links.open {
+          display: flex;
+        }
+
+        .hero {
+          padding-top: 50px;
+        }
+
+        .section {
+          padding: 72px 0;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .stat-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      =========================
+      HEADER / NAVIGATION
+      =========================
+      This is the top menu of the website.
+      The links jump to sections on the same page.
+    -->
+    <header class="site-header">
+      <div class="container nav">
+        <a href="#home" class="logo">Local <span>Web Studio</span></a>
+
+        <button
+          class="menu-button"
+          id="menuButton"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          Menu
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#about">About Me</a>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!--
+        =========================
+        HOME SECTION
+        =========================
+        Main introduction with headline, short description, and call-to-action buttons.
+      -->
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Small Business Websites</span>
+            <h1>Modern websites for local businesses that want to stand out.</h1>
+            <p>
+              I create clean, simple, and affordable websites for small local businesses.
+              My goal is to help businesses look professional online with a site that is easy
+              for customers to use.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="button">Start a Project</a>
+              <a href="#portfolio" class="button button-secondary">See My Work</a>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <span class="hero-dot"></span>
+              <span class="hero-dot"></span>
+              <span class="hero-dot"></span>
+            </div>
+
+            <div class="hero-preview">
+              <div class="preview-panel">
+                <strong>Clean Design</strong>
+                <p>Simple layouts, strong headlines, and a polished look that feels professional.</p>
+              </div>
+
+              <div class="stat-row">
+                <div class="stat-box">
+                  <strong>Local</strong>
+                  <p>Focused on helping businesses in the community.</p>
+                </div>
+                <div class="stat-box">
+                  <strong>Easy</strong>
+                  <p>Simple pages that are clear, fast, and mobile-friendly.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--
+        =========================
+        ABOUT ME SECTION
+        =========================
+        This section explains who runs the business and why clients can trust them.
+      -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">About Me</span>
+            <h2>A young entrepreneur with a professional mindset.</h2>
+            <p>
+              I’m a 14-year-old website designer who enjoys helping small businesses build a
+              strong online presence. I care about being reliable, easy to work with, and
+              creating websites that make a great first impression.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="card">
+              <h3>Why I started</h3>
+              <p>
+                I started this service because I saw how many great local businesses could
+                benefit from having a simple, modern website. I want to make that process
+                affordable and straightforward.
+              </p>
+            </div>
+
+            <div class="card">
+              <h3>What you can expect</h3>
+              <p>
+                Clear communication, careful work, and websites designed to feel friendly,
+                modern, and easy for customers to use.
+              </p>
+              <ul class="check-list">
+                <li>Reliable and local support</li>
+                <li>Professional but simple design</li>
+                <li>Affordable options for small businesses</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--
+        =========================
+        SERVICES SECTION
+        =========================
+        This section lists the main services being offered.
+      -->
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Services</span>
+            <h2>Simple website services for local businesses.</h2>
+            <p>
+              These services are designed to keep things clear and affordable while still
+              giving your business a strong online presence.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-icon">01</div>
+              <h3>Website Building</h3>
+              <p>
+                A custom one-page or small business website that introduces your business and
+                helps customers find important information quickly.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <div class="service-icon">02</div>
+              <h3>Simple Design</h3>
+              <p>
+                Clean layouts, easy navigation, and a modern style that keeps your website
+                looking professional without being complicated.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <div class="service-icon">03</div>
+              <h3>Affordable Pricing</h3>
+              <p>
+                Budget-friendly website options made for small local businesses that want a
+                strong website without a huge cost.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!--
+        =========================
+        PORTFOLIO SECTION
+        =========================
+        These are placeholder project cards.
+        You can replace the titles, text, and image areas later with real projects.
+      -->
+      <section class="section" id="portfolio">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Portfolio</span>
+            <h2>Example projects for local businesses.</h2>
+            <p>
+              Here are three sample website ideas to show the kind of work this business could
+              create for local clients.
+            </p>
+          </div>
+
+          <div class="portfolio-grid">
+            <article class="portfolio-card">
+              <div class="portfolio-image image-one">Project Image 1</div>
+              <div class="portfolio-content">
+                <h3>Neighborhood Cafe</h3>
+                <p>
+                  A clean and welcoming website concept for a local cafe with menu details,
+                  hours, and contact information.
+                </p>
+              </div>
+            </article>
+
+            <article class="portfolio-card">
+              <div class="portfolio-image image-two">Project Image 2</div>
+              <div class="portfolio-content">
+                <h3>Family Landscaping</h3>
+                <p>
+                  A fresh website idea for a landscaping company featuring services, photos,
+                  and a quick contact section.
+                </p>
+              </div>
+            </article>
+
+            <article class="portfolio-card">
+              <div class="portfolio-image image-three">Project Image 3</div>
+              <div class="portfolio-content">
+                <h3>Local Pet Groomer</h3>
+                <p>
+                  A friendly, mobile-ready website sample for a pet grooming business with a
+                  simple booking message form.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!--
+        =========================
+        CONTACT SECTION
+        =========================
+        This includes a front-end only form.
+        There is no real backend here, so the form will not send data anywhere.
+        Instead, JavaScript will show a success message when the button is clicked.
+      -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Contact</span>
+            <h2>Let’s build something great for your business.</h2>
+            <p>
+              If you’re a local business owner looking for a simple, modern website, send a
+              message below and I’ll get back to you.
+            </p>
+          </div>
+
+          <div class="contact-wrap">
+            <div class="contact-card">
+              <h3>Get in touch</h3>
+              <p>
+                This website is designed to feel professional and easy to use. You can update
+                this section later with a real email address, social links, or business hours.
+              </p>
+
+              <div class="contact-details">
+                <div class="contact-item">
+                  <strong>Email</strong>
+                  <p>yourname@example.com</p>
+                </div>
+                <div class="contact-item">
+                  <strong>Location</strong>
+                  <p>Serving local businesses in your area</p>
+                </div>
+                <div class="contact-item">
+                  <strong>Best fit</strong>
+                  <p>Small businesses that want a simple and modern website</p>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Tell me a little about your business and what kind of website you need"
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="button">Send Message</button>
+
+              <p class="form-note">
+                This is a demo front-end form. It currently shows a success message without
+                sending anything to a server.
+              </p>
+
+              <div class="success-message" id="successMessage">
+                Thanks for your message! This demo form is front-end only, so nothing was sent.
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--
+      =========================
+      FOOTER
+      =========================
+      A simple footer with a short line of text.
+    -->
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <p>© 2026 Local Web Studio. Built with care for small businesses.</p>
+        <p>Simple, modern, and easy to update.</p>
+      </div>
+    </footer>
+
+    <script>
+      /*
+        =========================
+        MOBILE MENU SCRIPT
+        =========================
+        This opens and closes the navigation menu on smaller screens.
+      */
+      const menuButton = document.getElementById("menuButton");
+      const navLinks = document.getElementById("navLinks");
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      /*
+        =========================
+        CONTACT FORM SCRIPT
+        =========================
+        Prevents the page from refreshing and shows a success message instead.
+      */
+      const contactForm = document.getElementById("contactForm");
+      const successMessage = document.getElementById("successMessage");
+
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        successMessage.classList.add("show");
+        contactForm.reset();
+      });
+    </script>
+  </body>
+</html>
